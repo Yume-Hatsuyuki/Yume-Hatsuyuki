@@ -28,7 +28,7 @@ const HINTS = [
     '1%',
 ];
 const BREAK_HINT    = '0%';
-const UNLOCKED_HINT = '你不该看到这个的...';
+const UNLOCKED_HINT = '该死...还是被看到了啊...';
 const EMPTY_HINT    = '警告...损坏...';
 const SHARD_COLS    = 6;
 const SHARD_ROWS    = 4;
