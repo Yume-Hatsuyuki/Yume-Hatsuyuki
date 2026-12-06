@@ -8,9 +8,7 @@
     "本文件在构建时由 build.js 读取并静态注入 HTML，运行时不请求"
   ],
   "images": [
-    { "src": "images/AIGC/Art-1/Art-Abyssal.png", "label": "魔龙" },
-    { "src": "images/AIGC/Art-1/Art-Pseudo-Holy.png", "label": "（伪）圣龙" },
-    { "src": "images/AIGC/high-school/IMG-EA1BC570F910135911EA2C8ECF92B830.png", "label": "高中校园时期" },
-    { "src": "images/AIGC/high-school/IMAGE-B72449A01D836D4104C5EB8C11CB3640.png", "label": "高中校园时期（全身图）", "alt": "高中校园时期全身立绘" }
+    { "src": "./images/AIGC/人设图/正视图.png", "label": "正视图(新)", "alt": "正视图(新)" },
+    { "src": "./images/YKGC/落寂.png", "label": "落寂", "alt": "落寂" }
   ]
 }

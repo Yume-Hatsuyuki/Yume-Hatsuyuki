@@ -25,6 +25,18 @@
           "badge": "童话集"
         }
       ]
+    },
+    {
+      "category": "情绪",
+      "icon": "quill",
+      "entries": [
+        {
+          "title": "落寂",
+          "url": "./docs/book/情绪碎片/卷1.html#1",
+          "description": "记载着关于《落寂》创作时的情绪......",
+          "badge": "情绪碎片"
+        }
+      ]
     }
   ]
 }

@@ -38,6 +38,9 @@ export function initializeGallery() {
     let trackIndex      = 0;        // 三倍复制中的真实轨道位置（从中间组开始）
     const AUTOPLAY_MS   = 3000;
     const WINDOW_SIZE   = 5;
+    // 图片数不足以铺满缩略图窗口时关闭无限循环：不复制、不平移、不自动播放，
+    // 避免同一张图重复出现在缩略图条上（即“机械”的观感）。在 images 确定后赋值。
+    let loopable        = false;
 
     // ── 从构建时预渲染的 DOM 节点读取图片数据 ─────────────────
     // gallery.json 已在编译阶段由 build.js 静态写入 HTML，
@@ -56,9 +59,11 @@ export function initializeGallery() {
             label
         };
     });
-    trackIndex = images.length; // 从三倍复制的中间组开始
+    loopable   = images.length >= WINDOW_SIZE;
+    trackIndex = loopable ? images.length : 0; // 循环模式从三倍复制的中间组开始
     buildThumbnails();
     setImageImmediate(0);
+    applyFewImagesMode();
     startAutoplay();
     bindEvents();
 
@@ -68,7 +73,8 @@ export function initializeGallery() {
         // 保存原始一份节点（build 输出的静态 HTML）
         const originals = staticItems.map(el => el.cloneNode(true));
         track.innerHTML = '';
-        for (let copy = 0; copy < 3; copy++) {
+        const copies = loopable ? 3 : 1;
+        for (let copy = 0; copy < copies; copy++) {
             originals.forEach((el, i) => {
                 const clone = el.cloneNode(true);
                 clone.dataset.index = i;
@@ -88,6 +94,7 @@ export function initializeGallery() {
 
     // ── 缩略图位移计算 ────────────────────────────────────────
     function getThumbTranslate() {
+        if (!loopable) return 0;
         const first = track.firstElementChild;
         if (!first) return 0;
         const step = first.offsetWidth + 8; // 8px gap
@@ -112,6 +119,7 @@ export function initializeGallery() {
 
     // 边界静默重置（无缝循环核心）
     function checkBoundary() {
+        if (!loopable) return;
         requestAnimationFrame(() => {
             if (trackIndex >= images.length * 2) {
                 trackIndex -= images.length;
@@ -173,7 +181,7 @@ export function initializeGallery() {
     // ── showImage（上一张/下一张，±1 平移轨道） ───────────────
     function showImage(index, direction) {
         const step = direction === 'next' ? 1 : -1;
-        transitionTo(index, trackIndex + step);
+        transitionTo(index, loopable ? trackIndex + step : index);
     }
 
     // ── goTo（点击缩略图跳转到任意轨道位置） ───────────────────
@@ -183,13 +191,13 @@ export function initializeGallery() {
     }
 
     function prev() {
-        if (isTransitioning) return;
+        if (isTransitioning || images.length < 2) return;
         resetAutoplay();
         showImage((currentIndex - 1 + images.length) % images.length, 'prev');
     }
 
     function next() {
-        if (isTransitioning) return;
+        if (isTransitioning || images.length < 2) return;
         resetAutoplay();
         showImage((currentIndex + 1) % images.length, 'next');
     }
@@ -197,6 +205,7 @@ export function initializeGallery() {
     // ── 自动播放 ──────────────────────────────────────────────
     function startAutoplay() {
         stopAutoplay();
+        if (images.length < 2) { isAutoplay = false; updateAutoplayUI(); return; }
         isAutoplay    = true;
         autoplayTimer = setInterval(() => {
             if (!isTransitioning) showImage((currentIndex + 1) % images.length, 'next');
@@ -274,6 +283,21 @@ export function initializeGallery() {
         if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
         touchX = 0; touchMoved = false;
     });
+
+    // ── 少图模式：按图片数量收起不需要的控件 ─────────────────
+    function applyFewImagesMode() {
+        const hide = el => { if (el) el.style.display = 'none'; };
+        if (!loopable) {
+            track.style.justifyContent = 'center';   // 缩略图居中，而不是靠左留白
+            hide(thumbPrev);
+            hide(thumbNext);
+        }
+        if (images.length < 2) {
+            hide(prevBtn);
+            hide(nextBtn);
+            hide(autoplayEl);
+        }
+    }
 
     // ── 绑定所有事件 ──────────────────────────────────────────
     function bindEvents() {
