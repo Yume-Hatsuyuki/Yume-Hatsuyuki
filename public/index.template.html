@@ -36,6 +36,62 @@
     <meta name="apple-mobile-web-app-title" content="YumeHatsuyuki" />
     <link rel="manifest"           href="./favicon/site.webmanifest" />
 
+    <!-- ── 结构化数据：Person (JSON-LD) ── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://yume-hatsuyuki.moe/#yume-hatsuyuki",
+      "name": "梦初雪",
+      "alternateName": ["Yume Hatsuyuki", "夢初雪"],
+      "url": "https://yume-hatsuyuki.moe/",
+      "mainEntityOfPage": {
+        "@type": "ProfilePage",
+        "@id": "https://yume-hatsuyuki.moe/"
+      },
+      "image": [
+        "https://yume-hatsuyuki.moe/images/AIGC/%E4%BA%BA%E8%AE%BE%E5%9B%BE/%E6%AD%A3%E8%A7%86%E5%9B%BE.png",
+        "https://yume-hatsuyuki.moe/favicon/favicon.png"
+      ],
+      "description": "「私は極悪なる混沌少女、夢初雪です～」\n恶贯满盈的混沌少女梦初雪（Yume Hatsuyuki）。",
+      "additionalType": "https://www.wikidata.org/entity/Q95074",
+      "gender": "Female",
+      "height": {
+        "@type": "QuantitativeValue",
+        "value": 167,
+        "unitCode": "CMT"
+      },
+      "knowsLanguage": ["zh-CN", "ja"],
+      "knowsAbout": [
+        "混沌",
+        "权能",
+        "魔法卷轴",
+        "角色设定",
+        "ACG 原创角色"
+      ],
+      "sameAs": [
+        "https://t.me/YumeHatsuyuki",
+        "https://x.com/YumeHatsuyuki",
+        "https://www.pixiv.net/users/73835071",
+        "https://github.com/Yume-Hatsuyuki"
+      ],
+      "additionalProperty": [
+        { "@type": "PropertyValue", "name": "种族",     "value": "混沌" },
+        { "@type": "PropertyValue", "name": "生日",     "value": "2月21日" },
+        { "@type": "PropertyValue", "name": "年龄",     "value": "17岁 (拒绝变化的自我恒定)" },
+        { "@type": "PropertyValue", "name": "形态",     "value": "（类）人形" },
+        { "@type": "PropertyValue", "name": "三维",     "value": "B84/W54/H82" },
+        { "@type": "PropertyValue", "name": "发色",     "value": "#E8E8E8" },
+        { "@type": "PropertyValue", "name": "瞳孔色",   "value": "#7900AD" },
+        { "@type": "PropertyValue", "name": "虹膜色",   "value": "#B70FFF" },
+        { "@type": "PropertyValue", "name": "皮肤颜色", "value": "#FFFAFA" },
+        { "@type": "PropertyValue", "name": "额外器官", "value": "骨角(#E60000), 龙翼(#E60000), 龙尾(#E60000)" },
+        { "@type": "PropertyValue", "name": "权能",     "value": "唯我、调律" },
+        { "@type": "PropertyValue", "name": "能力",     "value": "篡夺、帷幕" }
+      ]
+    }
+    </script>
+
     <!-- ── 样式表加载顺序 ── -->
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/fonts.css">
@@ -299,6 +355,10 @@
         卷轴正在使用古代魔法，部分交互功能需要 Javascript。
       </div>
     </noscript>
+
+    <footer style="text-align: center; padding: 24px 16px; opacity: 0.75; font-size: 0.9em;">
+      <p>© 2026 <a href="https://yume-hatsuyuki.moe" style="color: inherit; text-decoration: none;">梦初雪 (Yume Hatsuyuki)</a> · 極悪なる混沌少女</p>
+    </footer>
 
     <!-- ── 脚本（ES Module） ── -->
     <script type="module" src="./js/main.js"></script>
