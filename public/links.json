@@ -1,12 +1,13 @@
 {
-  "_comment": "icon 可用参数说明（本对象仅作注释，不会被渲染）",
+  "_comment": "icon：预设名或完整内联 SVG（含 xmlns、viewBox，推荐 currentColor）。",
   "_icons": [
-    "tome   — 典籍/书卷（默认推荐用于文章、传记、小说）",
-    "quill  — 羽毛笔（推荐用于创作、联合创作、写作项目）",
-    "sword  — 剑（推荐用于角色、战斗相关页面）",
-    "map    — 地图/卷轴（推荐用于世界观、地图、设定集）",
-    "link   — 通用外链（不确定分类时的兜底选项）"
+    "tome",
+    "quill",
+    "sword",
+    "map",
+    "link"
   ],
+  "_icon_example": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M4 12h16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
   "links": [
     {
       "category": "传说故事",
@@ -20,7 +21,7 @@
         },
         {
           "title": "迷茫",
-          "url": "./docs/book/童话集/卷1.html#4",
+          "url": "./docs/book/童话集/卷1.html#2",
           "description": "一个小男孩感到很迷茫，觉得自己什么都做不好......",
           "badge": "童话集"
         }

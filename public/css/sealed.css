@@ -1,175 +1,372 @@
-/* ============================================================
-   sealed.css — 封印之间（画廊内的加密图片区）
-   依赖 variables.css 中的羊皮纸 / 墨色 / 光晕变量
-   ============================================================ */
-
-/* 滤镜定义：不占位、不可见，仅供 filter: url(#sealed-corrupt) 引用 */
-.sealed-defs {
-    position: absolute;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-}
-
-/* 挂在外形特征画廊之后，归属于同一个区块 */
 .sealed-gallery {
-    margin-top: 2.5rem;
+  position: relative;
+  min-width: 0;
+  margin: 18px 0 24px;
+  --seal-gilt: #d0ad73;
+  --seal-lift: 0;
+  --seal-size: clamp(142px, 24vw, 184px);
+  --parchment-old: #f0e6d2;
 }
 
 .sealed-title {
-    font-family: var(--font-header);
-    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
-    color: var(--ink-blood);
-    letter-spacing: 2px;
-    text-align: center;
-    margin: 0 0 0.4rem;
+  font: 600 clamp(1.02rem,2.2vw,1.19rem)/1.5 var(--serif);
+  color: #783930;
+  letter-spacing: .05em;
+  text-align: center;
+  margin: 0 0 .25rem;
 }
 
 .sealed-hint {
-    font-family: var(--font-body);
-    font-style: italic;
-    color: var(--ink-sepia);
-    text-align: center;
-    min-height: 1.6em;
-    margin: 0 0 1rem;
+  font: .94rem/1.5 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: #70523c;
+  text-align: center;
+  min-height: 1.5em;
+  margin: 0 0 .85rem;
 }
 
-/* 与 .carousel-main-display 同款的墨色画框 */
 .sealed-stage {
-    position: relative;
-    min-height: 260px;
-    padding: 16px;
-    background: var(--ink-iron);
-    border: 2px solid var(--ink-gold);
-    box-shadow:
-        0 8px 30px var(--shadow-heavy),
-        inset 0 0 20px rgba(184, 134, 11, 0.05);
-    overflow: hidden;
+  position: relative;
+  min-height: 240px;
+  padding: 11px;
+  border: 1px solid #aa8254;
+  background: #2a1b16;
+  box-shadow: 0 0 0 3px #d9c29a,0 0 0 4px #a9885d,0 5px 16px #44291a33;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* ── 封印：可点击的损坏区域 ─────────────────────────────── */
+.sealed-stage:after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 4;
+  border: 1px solid #a8845b6b;
+  pointer-events: none;
+}
+
 .sealed-cover {
-    -webkit-appearance: none;
-    appearance: none;
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background:
-        radial-gradient(circle at 50% 45%, rgba(139, 0, 0, 0.35), transparent 60%),
-        var(--ink-iron);
-    color: var(--ink-gold);
-    font: inherit;
-    cursor: pointer;
-    filter: url(#sealed-corrupt);      /* 损坏的核心：位移随点击加深 */
-    transition: opacity 0.25s ease;
-    -webkit-tap-highlight-color: transparent;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  color: var(--seal-gilt);
+  background: radial-gradient(ellipse 56% 94% at 50% 50%,#68372266 0%,#4a29214c 40%,transparent 85%),
+ radial-gradient(ellipse at center,#35241d,#211713 80%);
+  transition: opacity .35s ease;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
 }
 
-/* 表面颗粒（噪点用 data URI，不需要额外图片文件） */
-.sealed-cover::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.5;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.sealed-cover:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,transparent 8%,#bc8b5715 50%,transparent 92%) center/100% 1px no-repeat,
+ linear-gradient(0deg,transparent 8%,#bc8b5711 50%,transparent 92%) center/1px 100% no-repeat,
+ repeating-radial-gradient(circle at 50% 50%,transparent 0 46px,#c39a6d0b 47px,transparent 48px 82px),
+ url('../art/seal-corners.svg') center/100% 100% no-repeat;
+  opacity: .72;
 }
 
-.sealed-cover:hover .sealed-sigil { color: var(--flow-gold-mid); }
-.sealed-cover:active .sealed-sigil { transform: scale(0.96); }
-.sealed-cover:focus-visible { outline: 2px dashed var(--ink-gold); outline-offset: -10px; }
-.sealed-cover.is-breaking { opacity: 0; pointer-events: none; }
+.sealed-cover:after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  border: 1px solid #d4b17a29;
+  border-radius: 1px;
+  background: radial-gradient(circle at 50% 50%,#a63d6230,transparent 42%);
+  opacity: var(--seal-lift);
+}
+
+.sealed-cover:disabled:not(.is-breaking) {
+  cursor: default;
+  opacity: 1;
+}
+
+.sealed-cover:focus-visible {
+  outline: 2px dashed #dfc295;
+  outline-offset: -12px;
+}
+
+.sealed-cover.is-breaking {
+  opacity: 0;
+  pointer-events: none;
+}
 
 .sealed-sigil {
-    position: relative;
-    width: clamp(72px, 22vw, 104px);
-    height: clamp(72px, 22vw, 104px);
-    transition: color 0.2s ease, transform 0.15s ease;
+  position: relative;
+  z-index: 1;
+  width: var(--seal-size);
+  height: auto;
+  overflow: visible;
+  --heart-split: 0;
+  filter: drop-shadow(0 0 4px #c58b5360);
+  transition: filter .3s ease,transform .24s ease;
 }
 
-.sealed-cracks {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+.sealed-cover:not(:disabled):hover .sealed-sigil {
+  filter: drop-shadow(0 0 6px #dbb87b80);
 }
 
-.sealed-crack {
-    fill: none;
-    stroke: var(--flow-blood-end);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-dasharray: 100;
-    stroke-dashoffset: 100;
-    filter: drop-shadow(0 0 3px var(--flow-blood-mid));
-    animation: sealedDraw 0.45s ease-out forwards;
+.sealed-gallery[data-damage] .sealed-sigil {
+  filter: drop-shadow(0 0 4px #d2986360);
 }
 
-@keyframes sealedDraw {
-    to { stroke-dashoffset: 0; }
+.seal-sector-face,
+.seal-heart-piece {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform .32s cubic-bezier(.18,.7,.28,1),opacity .32s ease;
 }
 
-/* ── 碎片与闪光（由 JS 动态生成） ───────────────────────── */
+.seal-heart-fissure {
+  opacity: var(--heart-split);
+  transition: opacity .28s ease;
+}
+
+.seal-fault {
+  animation: wardFracture .32s ease-out both;
+}
+
+.seal-fault-depth {
+  fill: #150d18;
+  stroke: #673343;
+  stroke-width: .45;
+}
+
+.seal-fault-glow {
+  fill: none;
+  stroke: #e480ad;
+  stroke-width: .82;
+  stroke-linejoin: bevel;
+  filter: drop-shadow(0 0 1.3px #bc4984c0);
+}
+
+.seal-fault-edge {
+  fill: none;
+  stroke: #e4bd9c;
+  stroke-width: .65;
+  opacity: .82;
+}
+
+.seal-chip-shadow {
+  fill: #190e1c;
+}
+
+.seal-chip-face {
+  fill: url(#seal-crystal);
+  stroke: #e1bc9b;
+  stroke-width: .65;
+  stroke-linejoin: bevel;
+}
+
+@keyframes wardFracture {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .sealed-shard {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    background: var(--ink-iron);
-    pointer-events: none;
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+}
+
+.sealed-shard > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px #ea8ab459);
 }
 
 .sealed-flash {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
-    mix-blend-mode: screen;
-    background: radial-gradient(circle,
-        rgba(255, 220, 150, 0.85),
-        rgba(218, 165, 32, 0.3) 60%,
-        transparent 80%);
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle at 50% 50%,#fce6cab0,#be779e4d 16%,#9c536e0e 36%,transparent 53%);
 }
 
-/* ── 解封后的图片 ───────────────────────────────────────── */
+.sealed-gallery.is-empty {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-block-size: 78px;
+}
+
+.sealed-gallery.is-empty .sealed-hint {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  outline: none;
+  color: #603675;
+  font: italic 700 clamp(1.1rem,2.1vw,1.34rem)/1.6 "Folio Tagline Serif","KaiTi","STKaiti",var(--serif);
+  font-synthesis: weight style;
+  font-variant-numeric: normal;
+  letter-spacing: .075em;
+  text-shadow: 0 1px 1px #fbf0df,0 0 8px #f6e9df;
+  user-select: text;
+}
+
+.sealed-remnants {
+  position: absolute;
+  inset: 6px;
+  z-index: 0;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.remnant-haze,
+.remnant-flow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.remnant-haze {
+  animation: remnantHaze 13s ease-in-out infinite;
+}
+
+.remnant-flow-left {
+  animation: remnantLeft 12s ease-in-out infinite;
+}
+
+.remnant-flow-right {
+  animation: remnantRight 15s ease-in-out -5s infinite;
+}
+
+.remnant-flow-drift {
+  animation: remnantDrift 18s ease-in-out -7s infinite;
+}
+
+@keyframes remnantHaze {
+  0%,100% { transform: translateX(-5px) scale(1,.94); opacity: .64; }
+  50% { transform: translateX(7px) scale(1.06,1.07); opacity: .96; }
+}
+
+@keyframes remnantLeft {
+  0%,100% { transform: translate(-9px,3px) scale(1.03,.96) rotate(-1deg); opacity: .87; }
+  50% { transform: translate(12px,-4px) scale(.96,1.06) rotate(1deg); opacity: 1; }
+}
+
+@keyframes remnantRight {
+  0%,100% { transform: translate(12px,-1px) scale(.97,1.04) rotate(.8deg); opacity: .8; }
+  50% { transform: translate(-10px,4px) scale(1.05,.94) rotate(-1.3deg); opacity: 1; }
+}
+
+@keyframes remnantDrift {
+  0%,100% { transform: translateX(-12px) scaleY(.91); opacity: .6; }
+  50% { transform: translateX(17px) scaleY(1.11); opacity: .9; }
+}
+
 .sealed-reveal {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
-    outline: none;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+  gap: 12px;
+  align-items: start;
+  outline: none;
 }
 
-.sealed-reveal[hidden] { display: none; }
+.sealed-reveal[hidden] {
+  display: none;
+}
 
-.sealed-item { margin: 0; }
+.sealed-reveal:focus-visible {
+  outline: 2px dashed #cfaa43;
+  outline-offset: 3px;
+}
+
+.sealed-item {
+  margin: 0;
+}
+
+.sealed-item button {
+  display: block;
+  padding: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.sealed-item button:focus-visible {
+  outline-color: #e1c164;
+}
 
 .sealed-item img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 2px solid var(--ink-gold);
-    border-radius: 2px;
-    box-shadow: 0 6px 18px var(--shadow-heavy);
-    cursor: zoom-in;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #aa8254;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px #180b0680;
 }
 
 .sealed-item figcaption {
-    margin-top: 6px;
-    text-align: center;
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    color: var(--parchment-old);
+  margin-top: 7px;
+  text-align: center;
+  font: .94rem/1.5 var(--serif);
+  color: var(--parchment-old);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .sealed-crack { animation: none; stroke-dashoffset: 0; }
+@media (max-width:700px) {
+  .sealed-stage {
+    min-height: 208px;
+    padding: 8px;
+  }
+
+  .sealed-gallery {
+    --seal-size: 156px;
+  }
+
+  .sealed-hint {
+    font-size: .88rem;
+  }
+
+  .sealed-gallery.is-empty {
+    min-block-size: 76px;
+  }
+
+  .sealed-gallery.is-empty .sealed-hint {
+    font-size: clamp(1.03rem,4.8vw,1.2rem);
+    letter-spacing: .04em;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .sealed-cover,
+  .sealed-sigil,
+  .seal-sector-face,
+  .seal-heart-piece,
+  .seal-heart-fissure {
+    transition: none;
+  }
+
+  .seal-fault,
+  .remnant-haze,
+  .remnant-flow {
+    animation: none;
+  }
+}
+
+@media print {
+  .remnant-haze,
+  .remnant-flow { animation: none; }
 }

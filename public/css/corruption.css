@@ -1,0 +1,365 @@
+/* The corrupted paper has its own pigment palette, not an image filter.
+   A native viewport transition handles the single palette change. */
+@media screen {
+  :root.seal-corrupted {
+    --curse-paper: #2c2434;
+    --curse-panel: #33293d;
+    --curse-panel-low: #292232;
+    --curse-card: #3a3044;
+    --curse-card-low: #302739;
+    --curse-inset: #26202d;
+    --curse-label: #43364e;
+    --curse-border: #866a92;
+    --curse-rule: #674f72;
+    --curse-ink: #ede3e9;
+    --curse-muted: #c5b4cc;
+    --curse-gold: #dfc294;
+
+    --paper: var(--curse-paper);
+    --ink: var(--curse-ink);
+    --muted: var(--curse-muted);
+    --line: var(--curse-border);
+    --fine: var(--curse-rule);
+    --wine: #e6a8c5;
+
+    background-color: #19141f;
+  }
+  .seal-corrupted body {
+    background-color: #19141f;
+    background-image:
+      radial-gradient(ellipse at top,#302039 5%,transparent 70%),
+      repeating-linear-gradient(90deg,#ae7bc309 0 1px,transparent 1px 6px);
+  }
+
+  .seal-corrupted .manuscript {
+    background-image:
+      radial-gradient(ellipse at 0 34%,#7c438652,transparent 48%),
+      radial-gradient(ellipse at 100% 60%,#6f3b842e,transparent 49%),
+      linear-gradient(90deg,#130d1bab,transparent 3%,transparent 97%,#130d1ba6),
+      url('../art/grain.png');
+    background-size: 100% 1800px,100% 1450px,100% 1px,128px 128px;
+    background-repeat: no-repeat,repeat-y,repeat-y,repeat;
+    box-shadow:
+      0 6px 26px #10091687,
+      0 0 0 1px #7f648c,
+      0 0 0 5px #292031,
+      0 0 0 6px #6d5378;
+  }
+
+  .seal-corrupted .manuscript::before,
+  .seal-corrupted .manuscript::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: clamp(14px,3.4vw,32px);
+    background: url('../art/corruption-edge.svg') left top / 100% 350px repeat-y;
+    pointer-events: none;
+  }
+
+  .seal-corrupted .manuscript::before { left: 0; }
+  .seal-corrupted .manuscript::after {
+    right: 0;
+    transform: scaleX(-1);
+    background-position: left 106px;
+  }
+
+  .seal-corrupted .edge-rule {
+    border-color: #b08bc388;
+  }
+
+  .seal-corrupted .edge-rule::before,
+  .seal-corrupted .edge-rule::after {
+    inset: 1px auto auto 1px;
+    width: 72px;
+    height: 72px;
+    background: #ae8bbd;
+    mask: url('../art/flourish.svg') left top / 100% 100% no-repeat;
+  }
+  .seal-corrupted .edge-rule::after { left: auto; right: 1px; }
+
+  .seal-corrupted a { color: #e1bbd9; }
+  .seal-corrupted a:hover { color: #f6c8f1; }
+  .seal-corrupted :focus-visible,
+  .seal-corrupted .fold-check:focus-visible ~ .fold-control,
+  .seal-corrupted .raw .raw-summary:focus-visible,
+  .seal-corrupted .raw-actions :focus-visible,
+  .seal-corrupted .raw pre:focus-visible { outline-color: #e1b8f7; }
+  .seal-corrupted ::selection {
+    background: #78518d;
+    color: #fff2ff;
+  }
+
+  /* Masthead and navigation retain warm gilt traces and pale calligraphy. */
+  .seal-corrupted .spine-note { color: var(--curse-gold); }
+  .seal-corrupted .poem { color: #e2cfe5; }
+  .seal-corrupted .identity h1 {
+    color: #f4e5e5;
+    text-shadow:
+      1px 1px 0 #19111f,
+      2.5px 2.5px 0 #8961a34a;
+  }
+  .seal-corrupted .mast .identity .roman {
+    color: #eacfa7;
+    text-shadow:
+      1px 1px 0 #170f1f,
+      2px 2px 0 #7e579358;
+  }
+  .seal-corrupted .mast-profile>.greeting {
+    color: #efb4c5;
+    border-inline-color: #c17b9b;
+    border-block-color: #be8bb85c;
+    background: linear-gradient(90deg,
+      #763e633e,
+      #863d694f 50%,
+      #763e633e);
+  }
+  .seal-corrupted .ribbon a { color: #e2cfe5; }
+  .seal-corrupted .ribbon a:hover { background: #503a5e; }
+  .seal-corrupted .skip {
+    background: #3d2f4d;
+    color: var(--ink);
+  }
+
+  /* Paper frames and archive: preserve each independent physical layer. */
+  .seal-corrupted :is(.record,.supplement,.sealed-gallery) {
+    background: linear-gradient(145deg,
+      var(--curse-panel) 0%,
+      var(--curse-panel-low) 100%);
+  }
+  .seal-corrupted :is(.record,.supplement,.chapter,.sealed-gallery) {
+    border-color: var(--curse-border);
+    box-shadow: 0 2px 7px #120b1a75;
+  }
+  .seal-corrupted :is(.record,.supplement,.chapter,.sealed-gallery)::before {
+    border-color: #b08ac66b;
+  }
+  .seal-corrupted :is(.record,.supplement)>.sec-head {
+    border-bottom-color: #9679a0;
+  }
+  .seal-corrupted :is(.ledger-section,.nested)>:is(h3,h4,h5,h6) {
+    color: #d8c2df;
+  }
+  .seal-corrupted .record .ledger-section>h3 { color: var(--curse-gold); }
+  .seal-corrupted dt { color: #d3b9df; }
+  .seal-corrupted .field { border-bottom-color: var(--curse-rule); }
+  .seal-corrupted .nested { border-inline-start-color: #745d82; }
+  .seal-corrupted .swatch { border-color: #dbc8e76b; }
+  .seal-corrupted .record .fields {
+    border-color: #80668e;
+    background: #65516f;
+  }
+  .seal-corrupted .record .field { background: var(--curse-inset); }
+  .seal-corrupted .record .field dt {
+    color: #ddc6e7;
+    background: var(--curse-label);
+    border-right-color: #6f587b;
+  }
+  .seal-corrupted .record .field dd {
+    color: var(--curse-ink);
+    background: var(--curse-inset);
+  }
+  .seal-corrupted .record .fields:has(>.field:last-child:nth-child(odd))::after {
+    background: var(--curse-inset);
+  }
+  .seal-corrupted .record .nested { border-left-color: #745d82; }
+  .seal-corrupted .record .nested>:is(h4,h5,h6) {
+    color: #d8c2df;
+    border-bottom-color: #745d82;
+  }
+
+  /* The image wells turn dark, but their pictures and colored swatches do not. */
+  .seal-corrupted .atlas {
+    outline-color: #9174a0;
+    background: linear-gradient(135deg,
+      var(--curse-card),
+      var(--curse-panel-low));
+  }
+  .seal-corrupted .record .atlas {
+    border-color: var(--curse-border);
+    outline-color: #9174a0;
+    background: linear-gradient(155deg,
+      var(--curse-card),
+      var(--curse-panel-low));
+  }
+  .seal-corrupted .record .plate-heading { border-color: #80688a; }
+  .seal-corrupted .plate>a {
+    background-color: #231b2b;
+    background-image: linear-gradient(135deg,
+      #34283e 5%,
+      #251e2d,
+      #2d2236);
+  }
+  .seal-corrupted .thumb-nav button { color: var(--curse-gold); }
+  .seal-corrupted .thumb-nav ol { scrollbar-color: #9f7bb2 transparent; }
+  .seal-corrupted .thumb img {
+    background: #32283d;
+    border-color: #81678e;
+  }
+
+  /* Chapter colors stay distinct: blood, old gold and violet. */
+  .seal-corrupted .chapter {
+    --panel-fill: var(--curse-panel-low);
+    --accent-light: #786084;
+    background: linear-gradient(145deg,
+      var(--curse-panel),var(--panel-fill));
+  }
+  .seal-corrupted .chapter.blood {
+    --accent: #e1a0ae;
+    --accent-light: #946474;
+    --panel-fill: #35232e;
+  }
+  .seal-corrupted .chapter.gold {
+    --accent: #e0c08c;
+    --accent-light: #8d7952;
+    --panel-fill: #352b2e;
+  }
+  .seal-corrupted .chapter.violet {
+    --accent: #d7b0ef;
+    --accent-light: #9470ac;
+    --panel-fill: #2e213c;
+  }
+  .seal-corrupted .chapter .fold-body>.entry-list>:is(.entry,.group-item) {
+    background: linear-gradient(155deg,
+      var(--curse-card),
+      var(--curse-card-low));
+    box-shadow: 0 2px 4px #160d1c63;
+  }
+  .seal-corrupted .chapter .fold-control { background: #3e3049; }
+  .seal-corrupted .chapter .fold-control:hover { background: #50395d; }
+
+  /* Raw JSON, other books and contacts use the same ink and border palette. */
+  .seal-corrupted .shelf h3,
+  .seal-corrupted .shelf-row small { color: var(--curse-gold); }
+  .seal-corrupted .shelf h3 svg { color: #c2a0d8; }
+  .seal-corrupted #lore .shelf+.shelf { border-top-color: #81668f; }
+  .seal-corrupted .raw {
+    border-color: #866d96;
+    background: #241c2b;
+    color: #ead9ec;
+  }
+  .seal-corrupted .raw:not([open]) { background: transparent; color: var(--ink); }
+  .seal-corrupted .raw .raw-summary {
+    color: #ead9ec;
+    background: #42334e;
+  }
+  .seal-corrupted .raw:not([open]) .raw-summary {
+    color: #e4cdee;
+    background: #513e5c87;
+  }
+  .seal-corrupted .raw[open] .raw-summary,
+  .seal-corrupted .raw-head { border-bottom-color: #7c628c; }
+  .seal-corrupted .raw .raw-head { background: #35273e; }
+  .seal-corrupted .raw-actions button {
+    background: #cba9de;
+    border-color: #ab83bf;
+    color: #23192c;
+  }
+  .seal-corrupted .raw pre {
+    color: #eee1f1;
+    background: linear-gradient(135deg,
+      #1e1726,
+      #302438 50%,
+      #1e1726);
+    scrollbar-color: #9c79ae #33263d;
+  }
+  .seal-corrupted .raw-status { color: #e8d7ed; }
+  .seal-corrupted .contact-heading h2 { color: var(--curse-ink); }
+  .seal-corrupted .contact-heading .lore-nexus-ornament { color: #bda0ce; }
+  .seal-corrupted #contact .contact-heading { border-bottom-color: #8b6f99; }
+  .seal-corrupted .contacts .contact-item { color: #dfc6e6; }
+  .seal-corrupted .contacts .contact-item svg,
+  .seal-corrupted .contacts .contact-item img {
+    color: #d4c7e5;
+    filter: none;
+  }
+  .seal-corrupted .contacts .contact-item svg:not([fill="none" i]),
+  .seal-corrupted .contacts .contact-item svg [fill]:not([fill="none" i]) {
+    fill: currentColor;
+  }
+  .seal-corrupted .contacts .contact-item svg[stroke]:not([stroke="none" i]),
+  .seal-corrupted .contacts .contact-item svg [stroke]:not([stroke="none" i]) {
+    stroke: currentColor;
+  }
+  .seal-corrupted .contacts .contact-item:hover {
+    border-color: #a182b0;
+    background: #493653;
+    color: #f0c4e9;
+  }
+
+  /* Quiet ink on the same paper: no second reveal when following a book link. */
+  .seal-corrupted .book .overline,
+  .seal-corrupted .book :is(.book-toc-meta,.book-toc-count,.book-toc-range) { color: var(--muted); }
+  .seal-corrupted .book .book-toc {
+    background: linear-gradient(150deg,var(--curse-panel),var(--curse-panel-low));
+    border-color: var(--line);
+  }
+  .seal-corrupted .book .book-toc-summary {
+    color: var(--ink);
+    background: var(--curse-label);
+    border-color: var(--line);
+  }
+  .seal-corrupted .book .book-toc-heading svg { color: var(--curse-gold); }
+  .seal-corrupted .book .book-contents {
+    border-color: var(--line);
+    scrollbar-color: var(--line) var(--curse-inset);
+  }
+  .seal-corrupted .book :is(.book-toc-list>li+li,.book-toc-leader) { border-color: var(--fine); }
+  .seal-corrupted .book .book-toc-row { color: var(--ink); }
+  .seal-corrupted .book .book-toc-row:hover { background: var(--curse-label); }
+  .seal-corrupted .book .book-return { color: var(--muted); }
+  .seal-corrupted .book :focus-visible { outline-color: #e1b8f7; }
+
+  /* The spell's source stays darker and lets the residual violet light show. */
+  .seal-corrupted .sealed-gallery {
+    background: linear-gradient(145deg,
+      #2d2038,
+      #191320);
+    border-color: #a37dba;
+  }
+  .seal-corrupted .sealed-gallery::before { border-color: #b48bd7a3; }
+  .seal-corrupted .sealed-title { color: #e6b0d8; }
+  .seal-corrupted .sealed-hint { color: #d9c1e9; }
+  .seal-corrupted .sealed-stage {
+    background: #1e1529;
+    border-color: #a780bf;
+    box-shadow:
+      0 0 0 3px #442e52,
+      0 0 0 4px #87649d,
+      0 5px 16px #160c2066;
+  }
+  .seal-corrupted .sealed-stage:after { border-color: #ad83c57a; }
+  .seal-corrupted .sealed-item img { border-color: #ad83c5; }
+  .seal-corrupted .sealed-gallery.is-empty .sealed-hint {
+    color: #e9c8ff;
+    text-shadow:
+      0 1px 1px #160d20,
+      0 0 8px #c595f75e;
+  }
+  .seal-corrupted #remnant-vapor stop:nth-child(2) {
+    stop-color: #ad6eec;
+  }
+  .seal-corrupted #remnant-vapor stop:nth-child(3) {
+    stop-color: #d5a5ff;
+  }
+  .seal-corrupted #remnant-wisp stop:nth-child(2) {
+    stop-color: #c68cff;
+  }
+  .seal-corrupted #remnant-haze stop:first-child {
+    stop-color: #ad66ff;
+  }
+
+  @media (max-width:700px) {
+    .seal-corrupted .manuscript::before,
+    .seal-corrupted .manuscript::after { width: 15px; }
+    .seal-corrupted .edge-rule::before,
+    .seal-corrupted .edge-rule::after { width: 48px; height: 48px; }
+  }
+
+  @media (prefers-reduced-motion:no-preference) {
+    :root.seal-corrupted::view-transition-old(root),
+    :root.seal-corrupted::view-transition-new(root) {
+      animation-duration: .85s;
+      animation-timing-function: ease-in-out;
+    }
+  }
+}

@@ -1,131 +1,240 @@
-/* ============================================================
-   base.css — 全局重置、body、滚动条、布局基础
-   梦初雪 (Yume Hatsuyuki) 角色档案卷轴
-   ============================================================ */
+/* Fonts */
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  src: url("../fonts/UnifrakturMaguntia/UnifrakturMaguntia-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
-/* ── 全局重置 ─────────────────────────────────────────────── */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+@font-face {
+  font-family: "Folio Antiqua";
+  src: url("../fonts/FolioAntiqua/FolioAntiqua-Variable.woff") format("woff");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Folio Tagline Serif";
+  src: url("../fonts/FolioTagline/FolioTagline-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("../fonts/MaShanZheng/MaShanZheng-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Yuji Syuku";
+  src: url("../fonts/YujiSyuku/YujiSyuku-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Document */
+:root {
+  color-scheme: light;
+  --paper: #f0e6d2;
+  --ink: #382d22;
+  --muted: #6c5a45;
+  --line: #b59a6b;
+  --fine: #cdbc99;
+  --wine: #773630;
+  --serif: "Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans: "Noto Sans CJK SC","Microsoft YaHei","PingFang SC","WenQuanYi Micro Hei",sans-serif;
+  --latin: "Folio Antiqua",Georgia,"Times New Roman",serif;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
 }
 
 html {
-    font-size: 16px;
-    scroll-behavior: smooth;
-    scroll-padding-top: 20px;
+  scroll-padding-top: 1.2rem;
 }
 
-/* 平滑滚动增强效果 */
-:target {
-    animation: targetHighlight 2s ease;
-}
-
-@keyframes targetHighlight {
-    0%   { background-color: rgba(184, 134, 11, 0.1); }
-    100% { background-color: transparent; }
-}
-
-/* ── body 羊皮纸背景 ─────────────────────────────────────── */
 body {
-    font-family: var(--font-body);
-    line-height: 1.6;
-    color: var(--ink-iron);
-    background-color: var(--parchment-dark);
-    min-height: 100vh;
-    padding: max(1rem, 2vw);
-    position: relative;
-    overflow-x: hidden;
-
-    /* 复杂的羊皮纸背景纹理 */
-    background-image:
-        linear-gradient(to bottom,
-            var(--parchment-old) 0%,
-            var(--parchment-stained) 30%,
-            var(--parchment-dark) 70%,
-            var(--parchment-burnt) 100%),
-        url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E"),
-        radial-gradient(circle at 10% 20%, rgba(92, 64, 51, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(184, 134, 11, 0.05) 0%, transparent 35%),
-        radial-gradient(circle at 30% 70%, rgba(139, 0, 0, 0.04) 0%, transparent 30%);
-
-    background-attachment: fixed;
-    background-size: cover;
-
-    box-shadow:
-        inset 0 0 60px rgba(42, 32, 18, 0.1),
-        inset 0 0 100px rgba(42, 32, 18, 0.05);
+  margin: 0;
+  background: #dfd1b6;
+  background-image: radial-gradient(ellipse at top,#eee4ce 5%,transparent 70%),repeating-linear-gradient(90deg,#977c4e09 0 1px,transparent 1px 6px);
+  color: var(--ink);
+  font: 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
 }
 
-/* ── 自定义滚动条 — 魔法卷轴风格 ────────────────────────── */
-html::-webkit-scrollbar { width: 14px; }
-
-html::-webkit-scrollbar-track {
-    background: linear-gradient(135deg,
-        var(--parchment-dark) 0%,
-        var(--parchment-burnt) 100%);
-    border-left: 2px solid var(--ink-iron);
-    box-shadow: inset 0 0 10px rgba(42, 32, 18, 0.3);
+[lang="ja"] {
+  font-family: "New Tegomin","Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",var(--serif);
 }
 
-html::-webkit-scrollbar-thumb {
-    background: linear-gradient(135deg,
-        var(--ink-iron) 0%,
-        var(--ink-sepia) 50%,
-        var(--ink-iron) 100%);
-    border: 2px solid var(--parchment-old);
-    border-radius: 8px;
-    box-shadow:
-        inset 0 0 5px rgba(184, 134, 11, 0.3),
-        0 0 10px rgba(42, 32, 18, 0.4);
+[lang="en"] {
+  font-family: var(--latin);
 }
 
-html::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(135deg,
-        var(--ink-sepia) 0%,
-        var(--ink-gold) 50%,
-        var(--ink-sepia) 100%);
-    box-shadow:
-        inset 0 0 8px rgba(184, 134, 11, 0.5),
-        0 0 15px rgba(184, 134, 11, 0.3);
+[hidden] {
+  display: none!important;
 }
 
-html::-webkit-scrollbar-thumb:active {
-    background: linear-gradient(135deg,
-        var(--ink-gold) 0%,
-        var(--ink-blood) 50%,
-        var(--ink-gold) 100%);
+a {
+  color: #66372b;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
 }
 
-html::-webkit-scrollbar-corner  { background: var(--parchment-dark); }
-
-html::-webkit-scrollbar-button {
-    background: var(--parchment-burnt);
-    border: 2px solid var(--ink-iron);
-    display: block;
-    height: 14px;
-    box-shadow: inset 0 0 5px rgba(42, 32, 18, 0.3);
+a:hover {
+  color: #8b302c;
 }
 
-html::-webkit-scrollbar-button:hover { background: var(--parchment-old); }
-
-html::-webkit-scrollbar-button:single-button:vertical:decrement {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233A2C1C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-6-6-6 6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #6e4830;
+  outline-offset: 3px;
 }
 
-html::-webkit-scrollbar-button:single-button:vertical:increment {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233A2C1C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
-/* Firefox 支持 */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--ink-iron) var(--parchment-dark);
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+dl,
+blockquote,
+figure {
+  margin: 0;
 }
 
-/* end base.css */
+h1 {
+  font-family: var(--serif);
+  text-wrap: balance;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--serif);
+  line-height: 1.42;
+  text-wrap: balance;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: #dcc29a;
+  color: #32251a;
+}
+
+.manuscript {
+  position: relative;
+  width: min(860px,calc(100% - 56px));
+  margin: 27px auto 42px;
+  background: var(--paper);
+  background-image: radial-gradient(ellipse at 0 34%,#b2935c1c,transparent 48%),linear-gradient(90deg,#a6845114,transparent 3%,transparent 97%,#98734118),url('../art/grain.png');
+  box-shadow: 0 6px 26px #4d382721,0 0 0 1px #ab9067,0 0 0 5px #e9dcc0,0 0 0 6px #b79f78;
+  padding: 0 clamp(25px,4vw,48px) 10px;
+}
+
+.edge-rule {
+  position: absolute;
+  pointer-events: none;
+  inset: 8px;
+  border: 1px solid #baa17b88;
+}
+
+.edge-rule:before,
+.edge-rule:after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: url('../art/flourish.svg') top left / 72px auto no-repeat;
+}
+
+.edge-rule:after {
+  transform: scaleX(-1);
+}
+
+.overline {
+  display: block;
+  font: 600 .65rem/1.6 var(--sans);
+  letter-spacing: .16em;
+  color: #786044;
+}
+
+h1 {
+  font-size: clamp(2.55rem,5.1vw,4.05rem);
+  letter-spacing: .065em;
+  font-weight: 700;
+  line-height: 1.27;
+  margin: .13em 0 .05em;
+}
+
+.colophon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  flex-wrap: wrap;
+  padding: 15px 0 25px;
+  color: var(--muted);
+  font: .83rem var(--serif);
+}
+
+.colophon a {
+  margin-left: auto;
+}
+
+@media (max-width:700px) {
+  .manuscript {
+    width: calc(100% - 24px);
+    padding-inline: clamp(16px,4.9vw,32px);
+    margin: 12px auto 20px;
+  }
+
+  .edge-rule {
+    inset: 5px;
+  }
+
+  .edge-rule:before,
+  .edge-rule:after {
+    background-size: 48px auto;
+  }
+}
+
+@media (max-width:360px) {
+  .colophon a {
+    margin: 0;
+  }
+}
+
+@media screen {
+  .manuscript {
+    background-size: 100% 1800px,100% 1px,128px 128px;
+    background-repeat: no-repeat,repeat-y,repeat;
+  }
+}
+
+@media screen and (scripting:none) and (prefers-reduced-motion:no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

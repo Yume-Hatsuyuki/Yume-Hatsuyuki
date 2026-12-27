@@ -1,2 +1,6 @@
-# --- 临时素材 ---
-# !Archive/
+/dist/
+/node_modules/
+/.local/
+/public/local-sealed/
+/.scroll-*/
+.DS_Store

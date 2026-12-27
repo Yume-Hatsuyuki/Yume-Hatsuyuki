@@ -1,14 +1,16 @@
 {
-  "_comment": "images 字段填写说明（本对象仅作注释，不参与渲染）",
+  "_comment": "复制 _example 到 images 数组，填写图片信息。",
   "_images_usage": [
-    "images 为数组，每一项渲染为一张轮播主图与一张缩略图",
-    "每项字段：src（必填）、label（可选）、alt（可选）",
-    "src 为站内相对路径，现有数据均以 images/ 开头",
-    "alt 缺省时回退到 label；label 同时作为缩略图下方文字与 title",
-    "本文件在构建时由 build.js 读取并静态注入 HTML，运行时不请求"
+    "src（必填）：public/ 内的相对路径。",
+    "label、alt（可选）：显示名称、替代文本；alt 缺省时使用 label，label 缺省时使用 alt 或自动编号。",
+    "images：按数组顺序展示；[] 表示无图片。"
   ],
+  "_example": {
+    "src": "./images/示例.png",
+    "label": "图名",
+    "alt": "图片描述"
+  },
   "images": [
-    { "src": "./images/AIGC/人设图/正视图.png", "label": "正视图(新)", "alt": "正视图(新)" },
-    { "src": "./images/YKGC/落寂.png", "label": "落寂", "alt": "落寂" }
+    { "src": "./images/AIGC/人设图/正视图.png", "label": "正视图", "alt": "正视图" }
   ]
 }

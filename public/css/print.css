@@ -1,0 +1,453 @@
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  :root {
+    --paper: white;
+    --ink: #252019;
+    --muted: #594b3b;
+    --fine: #b7a891;
+    --line: #998467;
+    --sans: "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;
+    --serif: "Noto Serif CJK SC","Songti SC","SimSun",serif;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: white!important;
+    color: var(--ink);
+    font: 10.5pt/1.6 var(--sans);
+    margin: 0;
+    padding: 0;
+  }
+
+  .manuscript,
+  .book {
+    position: static;
+    width: auto!important;
+    max-width: none!important;
+    margin: 0!important;
+    padding: 0!important;
+    border: none!important;
+    background: white!important;
+    box-shadow: none!important;
+  }
+
+  .edge-rule,
+  .ribbon,
+  .skip,
+  .raw,
+  .sealed-gallery,
+  .fold-control,
+  .fold-check,
+  .shelf-check,
+  .shelf-toggle,
+  .carousel-zoom-modal,
+  .colophon a,
+  .raw-actions,
+  .book-contents,
+  .book-paging,
+  .thumb-nav,
+  .plate,
+  #copy-json,
+  .book-header>a {
+    display: none!important;
+  }
+
+  .mast {
+    padding: 0 0 5pt;
+    border-bottom: .5pt solid var(--line);
+    break-inside: avoid;
+  }
+
+  .spine-note {
+    margin-bottom: 2pt;
+    font-size: 9pt;
+  }
+
+  .mast-inner {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 12pt;
+    padding: 2pt 0;
+  }
+
+  .mast-profile {
+    grid-template-columns: 88px minmax(0,1fr);
+    gap: 4pt 12pt;
+  }
+
+  .identity h1 {
+    font-size: 25pt;
+    margin: 0;
+    letter-spacing: .035em;
+  }
+
+  .poem {
+    grid-column: auto;
+    justify-self: auto;
+    font-size: 9.5pt;
+    line-height: 1.7;
+    padding: 0 0 0 10pt;
+    letter-spacing: 0;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .portrait {
+    width: 88px;
+    height: 88px;
+    border: .5pt solid var(--line);
+    padding: 4px;
+    overflow: hidden;
+    background: white!important;
+  }
+
+  .portrait:after {
+    display: none!important;
+  }
+
+  .portrait img {
+    width: 78px!important;
+    height: 78px!important;
+    display: block!important;
+    object-fit: cover;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .record-body {
+    display: block;
+  }
+
+  .with-atlas .record-body {
+    display: grid;
+    grid-template-columns: minmax(0,1.75fr) minmax(0,1fr);
+    gap: 12pt;
+    align-items: start;
+  }
+
+  .sec-head {
+    break-after: avoid;
+    page-break-after: avoid;
+    margin-bottom: 6pt;
+  }
+
+  .sec-head h2 {
+    font-size: 16pt;
+  }
+
+  .ledger-section>h3,
+  .nested h3,
+  .nested h4,
+  .nested h5 {
+    font-size: 11.5pt;
+    break-after: avoid;
+  }
+
+  .ledger-section+.ledger-section {
+    margin-top: 9pt;
+  }
+
+  .fields {
+    display: block;
+    font-size: 9pt;
+  }
+
+  .field {
+    display: inline-flex;
+    vertical-align: top;
+    width: 49%;
+    padding: 2.4pt 2pt;
+    gap: 4pt;
+    break-inside: avoid;
+    font-size: 9pt;
+  }
+
+  .field dt {
+    flex: 0 0 4.25em;
+  }
+
+  .field dd {
+    min-width: 0;
+  }
+
+  .atlas {
+    break-inside: avoid;
+    display: block;
+    margin-top: 0;
+    padding: 6pt 8pt;
+    outline: 0;
+    border: .5pt solid var(--line);
+    background: white;
+  }
+
+  .plate-heading {
+    padding: 0 0 4pt;
+  }
+
+  .plate-heading h2 {
+    font-size: 11pt;
+  }
+
+  .print-plate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5pt;
+    margin: 6pt 0 0;
+    break-inside: avoid;
+  }
+
+  .print-plate img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    max-height: 88mm;
+    object-fit: contain;
+  }
+
+  .print-plate figcaption {
+    font-size: 10pt;
+  }
+
+  .chapter {
+    display: block;
+    break-inside: auto!important;
+  }
+
+  .chapter-ornament {
+    display: none;
+  }
+
+  .chapter-fold,
+  .fold-body,
+  .can-fold .fold-body,
+  .can-fold .fold-check:not(:checked) ~ .fold-body {
+    display: block!important;
+    height: auto!important;
+    max-height: none!important;
+    overflow: visible!important;
+  }
+
+  .can-fold .fold-body:after {
+    display: none!important;
+  }
+
+  .entry,
+  .group-item,
+  .nested {
+    break-inside: auto!important;
+  }
+
+  .entry {
+    padding: 4.5pt 0;
+  }
+
+  .entry h3,
+  .entry h4,
+  .entry h5 {
+    font-size: 12pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .entry p,
+  .book-page p {
+    max-width: none;
+    line-height: 1.65;
+    orphans: 3;
+    widows: 3;
+    overflow-wrap: anywhere;
+  }
+
+  .entry p+p,
+  .book-page p+p {
+    margin-top: .35em;
+  }
+
+  .shelf {
+    grid-template-columns: minmax(60px,14%) minmax(0,1fr);
+    gap: 10pt;
+  }
+
+  .shelf-row {
+    break-inside: avoid;
+    grid-template-columns: auto auto minmax(1em,1fr) auto;
+  }
+
+  .shelf-row p {
+    font-size: 9pt;
+  }
+
+  .contacts a,
+  .contacts .contact-item {
+    padding: 2pt;
+    color: var(--ink);
+  }
+
+  #contact {
+    padding-block: 9pt;
+    break-inside: avoid;
+  }
+
+  .contact-heading {
+    break-after: avoid;
+  }
+
+  .contact-heading h2 {
+    font-size: 13pt;
+  }
+
+  .contacts {
+    gap: 3pt 6pt;
+  }
+
+  .contacts li:has(.mail) .mail,
+  .contacts li:has(.mail) noscript {
+    display: none!important;
+  }
+
+  .contacts .print-contact {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 9pt;
+  }
+
+  .print-contact svg {
+    width: 12pt;
+    height: 12pt;
+    flex-shrink: 0;
+  }
+
+  .colophon {
+    padding: 7pt 0 0;
+  }
+
+  .manuscript:not(.book) > .colophon {
+    display: none;
+  }
+
+  .book-header {
+    break-inside: avoid;
+  }
+
+  .book-page {
+    max-width: none;
+    break-inside: auto;
+    padding-block: 8pt;
+  }
+
+  .book-page h2 {
+    font-size: 12pt;
+    margin-bottom: 6pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .record,
+  .chapter,
+  .supplement {
+    margin: 7pt 0;
+    border: .7pt solid #806b51;
+    padding: 7pt 8pt;
+    background: white;
+    box-shadow: none;
+    break-inside: auto;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .record>.sec-head,
+  .supplement>.sec-head {
+    border-bottom: .65pt solid #a08764;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+  }
+
+  .record .field {
+    align-items: stretch;
+    border-bottom: .4pt solid #bda98a;
+  }
+
+  .record .field dt {
+    font-weight: 600;
+    color: #674d34;
+  }
+
+  .record .field dd {
+    flex: 1;
+  }
+
+  .chapter .sec-head {
+    margin: 0 0 5pt;
+    padding: 0 0 3pt;
+    border-bottom: .8pt solid var(--accent);
+  }
+
+  .chapter .fold-body>.entry-list>.entry,
+  .chapter .fold-body>.entry-list>.group-item {
+    margin: 0 0 5pt;
+    padding: 4pt 6pt;
+    border: .45pt solid var(--accent);
+    border-top: 1pt solid var(--accent);
+    background: white;
+    box-shadow: none;
+    break-inside: auto!important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .chapter .fold-body>.entry-list>.entry:last-child,
+  .chapter .fold-body>.entry-list>.group-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 5pt;
+    border-bottom: .45pt solid var(--accent);
+  }
+
+  .chapter .fold-body>.entry-list>.entry>h3,
+  .chapter .fold-body>.entry-list>.entry>h4,
+  .chapter .fold-body>.entry-list>.entry>h5 {
+    border-bottom: .4pt solid #bfae94;
+    break-after: avoid;
+    padding-bottom: 2pt;
+    margin-bottom: 3pt;
+  }
+
+  #lore .shelf + .shelf {
+    margin-top: 7pt;
+    padding-top: 6pt;
+    border-top: .6pt solid #9b825f;
+  }
+
+  .mast .identity h1,
+  .mast .identity .roman {
+    text-shadow: none;
+  }
+
+  .mast .identity .roman {
+    font-size: 14pt;
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+
+  .mast-profile>.greeting {
+    margin: 0;
+    padding: 2pt 9pt;
+    border-inline: 1pt solid #84392f;
+    border-block: .5pt solid #ad726085;
+    background: white;
+    color: #812e29;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+
+  .book .book-toc {
+    display: none!important;
+  }
+}

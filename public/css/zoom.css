@@ -1,0 +1,232 @@
+/* One full-screen glass palette for both ordinary and sealed image galleries. */
+.carousel-zoom-modal {
+  --zoom-backdrop-fallback: #392c22;
+  --zoom-backdrop-glass: rgba(58, 43, 31, .70);
+  --zoom-atmosphere:
+    radial-gradient(ellipse at 44% 22%, #dfbd8352 0%, #a0784840 36%, transparent 72%),
+    radial-gradient(ellipse at center, transparent 37%, #20150dc2 100%);
+  --zoom-art-base: #8f71577a;
+  --zoom-art-glass:
+    radial-gradient(ellipse at 28% 12%, #f4dfb844, transparent 66%),
+    linear-gradient(150deg, #d3b68a22, #533b2c4a);
+  --zoom-edge: #c7a46f;
+  --zoom-edge-metal: linear-gradient(140deg,
+    #f1d99f 0%, #bd9657 24%, #805d36 50%, #c5a36c 74%, #ead0a1 100%);
+  --zoom-ink: #f5e3c0;
+  --zoom-control: #493323d9;
+  --zoom-control-hover: #77583de8;
+  --zoom-control-edge: #d8bb83a8;
+  --zoom-focus: #f6dda7;
+  --zoom-shadow: #1c100dad;
+  --zoom-halo: #d3a76b3b;
+  --zoom-rail: max(56px,
+    calc(env(safe-area-inset-left, 0px) + 50px),
+    calc(env(safe-area-inset-right, 0px) + 50px));
+
+  position: fixed;
+  inset: 0;
+  background-color: var(--zoom-backdrop-fallback);
+  background-image: var(--zoom-atmosphere);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  cursor: zoom-out;
+  animation: carouselFadeIn 0.2s ease;
+}
+
+/* The dialog is attached directly to body; the palette follows the scroll
+   after the seal breaks, including when the same dialog is reopened. */
+:root.seal-corrupted .carousel-zoom-modal {
+  --zoom-backdrop-fallback: #2c2337;
+  --zoom-backdrop-glass: rgba(40, 31, 51, .75);
+  --zoom-atmosphere:
+    radial-gradient(ellipse at 43% 23%, #c3a5df40 0%, #79529438 38%, transparent 72%),
+    radial-gradient(ellipse at center, transparent 35%, #120d1cc9 100%);
+  --zoom-art-base: #79658475;
+  --zoom-art-glass:
+    radial-gradient(ellipse at 29% 12%, #ccb6e246, transparent 66%),
+    linear-gradient(150deg, #a28abf26, #35233f52);
+  --zoom-edge: #c5b1d6;
+  --zoom-edge-metal: linear-gradient(140deg,
+    #f0e2fa 0%, #b4a0cd 25%, #715881 50%, #ac91ca 74%, #dfcfed 100%);
+  --zoom-ink: #f0e3f6;
+  --zoom-control: #3c304bd9;
+  --zoom-control-hover: #72588ae8;
+  --zoom-control-edge: #c7afd8a8;
+  --zoom-focus: #e5cafa;
+  --zoom-shadow: #170e22bd;
+  --zoom-halo: #a374ca42;
+}
+
+/* Apply glass only to the backdrop, never to the displayed artwork.
+   Browsers without backdrop-filter retain the opaque tinted gradient. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .carousel-zoom-modal {
+    background-color: var(--zoom-backdrop-glass);
+    -webkit-backdrop-filter: blur(13px);
+    backdrop-filter: blur(13px);
+  }
+}
+
+.carousel-zoom-modal.active {
+  display: flex;
+}
+
+@keyframes carouselFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.carousel-zoom-modal img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  /* This underpaint is visible through transparent art only. */
+  background-color: var(--zoom-art-base);
+  background-image: var(--zoom-art-glass);
+  background-clip: padding-box;
+  border: 3px solid var(--zoom-edge);
+  border-image: var(--zoom-edge-metal) 1;
+  box-shadow: 0 16px 44px var(--zoom-shadow), 0 0 25px var(--zoom-halo);
+  animation: carouselZoomIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: zoom-in;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+/* Keep the normal-size artwork clear of the navigation controls. */
+.carousel-zoom-prev:not([hidden]) + img {
+  max-width: min(90%, calc(100% - var(--zoom-rail) - var(--zoom-rail)));
+}
+
+@keyframes carouselZoomIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.carousel-zoom-close,
+.carousel-zoom-step {
+  position: absolute;
+  z-index: 10001;
+  color: var(--zoom-ink);
+  cursor: pointer;
+  background: var(--zoom-control);
+  border: 1px solid var(--zoom-control-edge);
+  box-shadow: 0 3px 12px var(--zoom-shadow);
+  transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.carousel-zoom-close {
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(22px, env(safe-area-inset-right, 0px));
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0;
+}
+
+.carousel-zoom-close svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.carousel-zoom-close:hover {
+  transform: rotate(90deg);
+}
+
+/* Touch navigation leaves vertical scrolling and two-finger zoom intact. */
+.horizontal-swipe {
+  touch-action: pan-y pinch-zoom;
+}
+
+.carousel-zoom-step {
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 52px;
+  padding: 0;
+  font-size: 2rem;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.carousel-zoom-prev {
+  left: max(6px, env(safe-area-inset-left, 0px));
+}
+
+.carousel-zoom-next {
+  right: max(6px, env(safe-area-inset-right, 0px));
+}
+
+.carousel-zoom-close:hover,
+.carousel-zoom-step:hover {
+  background: var(--zoom-control-hover);
+}
+
+.carousel-zoom-modal :is(.carousel-zoom-close, .carousel-zoom-step, img):focus-visible {
+  outline: 2px solid var(--zoom-focus);
+  outline-offset: 3px;
+}
+
+/* A phone has little side clearance. Put the arrows below the unzoomed
+   image, keeping full-width pictures readable and the controls tappable. */
+@media (max-width: 600px) {
+  .carousel-zoom-close {
+    top: max(12px, env(safe-area-inset-top, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+  }
+
+  .carousel-zoom-modal img {
+    max-height: min(90%, calc(100% - 120px));
+  }
+
+  .carousel-zoom-prev:not([hidden]) + img {
+    max-width: 90%;
+    max-height: min(90%, calc(100% - 148px - env(safe-area-inset-bottom, 0px)));
+  }
+
+  .carousel-zoom-step {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    transform: none;
+    width: 48px;
+    height: 48px;
+  }
+
+  .carousel-zoom-prev { left: calc(50% - 58px); }
+  .carousel-zoom-next { right: calc(50% - 58px); }
+}
+
+/* Keep the existing enlarged-image behavior and leave every control on top. */
+.carousel-zoom-modal img.zoomed-in {
+  max-width: 100%;
+  max-height: 100%;
+  cursor: zoom-out;
+  transform: scale(1.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-zoom-modal,
+  .carousel-zoom-modal img,
+  .carousel-zoom-close,
+  .carousel-zoom-step {
+    animation: none;
+    transition: none;
+  }
+
+  .carousel-zoom-close:hover {
+    transform: none;
+  }
+}

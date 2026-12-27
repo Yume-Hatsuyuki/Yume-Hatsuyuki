@@ -1,0 +1,39 @@
+{
+  "origin": "https://yume-hatsuyuki.moe",
+  "appTitle": "極悪なる混沌少女",
+  "tagline": "「私は極悪なる混沌少女、夢初雪です～」",
+  "poem": [
+    "落雨融冰化飞雪，翻海覆云始作一。",
+    "二月八九燕夜来，觅寻花之彼岸初。",
+    "梦为妖龙擎苍天，再幻美姬立九垓。",
+    "火树震颤方惊觉，又到断肠回首处。"
+  ],
+  "avatar": "./favicon/web-app-manifest-512x512.png",
+  "theme": "传说卷轴",
+  "person": {
+    "_comment": "Person 结构化数据补充。description 直接填写完整简介，其余姓名、罗马音、图鉴、头像、档案数值与外链从现有配置生成。",
+    "alternateName": ["夢初雪"],
+    "description": "「私は極悪なる混沌少女、夢初雪です～」\n恶贯满盈的混沌少女梦初雪（Yume Hatsuyuki）。",
+    "additionalType": "https://www.wikidata.org/entity/Q95074",
+    "knowsLanguage": ["zh-CN", "ja"],
+    "knowsAbout": ["混沌", "权能", "魔法卷轴", "角色设定", "ACG 原创角色"],
+    "properties": ["种族", "生日", "年龄", "形态", "三维", "发色", "瞳孔色", "虹膜色", "皮肤颜色", "额外器官", "权能", "能力"]
+  },
+  "chapters": {
+    "叙事": {
+      "id": "narratives",
+      "heading": "narrative-title",
+      "accent": "blood"
+    },
+    "权能": {
+      "id": "powers",
+      "heading": "power-title",
+      "accent": "gold"
+    },
+    "能力": {
+      "id": "abilities",
+      "heading": "ability-title",
+      "accent": "violet"
+    }
+  }
+}

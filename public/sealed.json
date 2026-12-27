@@ -1,13 +1,16 @@
 {
-  "_comment": "images 字段填写说明（本对象仅作注释，不参与渲染）",
+  "_comment": "复制 _example 到 images 数组，填写图片信息。",
   "_images_usage": [
-    "images 为数组，为空时解封后只显示一句提示",
-    "每项字段：src（必填）、alt（可选）、caption（可选）",
-    "src 必须是站内相对路径，以 images/ 开头，且不能包含 ..（否则该项被静默过滤）",
-    "alt 缺省时回退到 caption；caption 渲染为图注，按纯文本处理，不解析 HTML",
-    "本文件在构建时由 build.js 读取并静态注入 HTML，运行时不请求"
+    "src（必填）：public/ 内的相对路径。",
+    "label、alt（可选）：显示名称、替代文本；alt 缺省时使用 label，label 缺省时使用 alt 或自动编号。",
+    "images：按数组顺序展示；[] 表示无图片。"
   ],
+  "_example": {
+    "src": "./images/示例.png",
+    "label": "图名",
+    "alt": "图片描述"
+  },
   "images": [
-    { "src": "images/AIGC/ht/战败CG.png", "caption": "战败CG" }
+    { "src": "./images/YKGC/落寂.png", "label": "落寂", "alt": "落寂" }
   ]
 }

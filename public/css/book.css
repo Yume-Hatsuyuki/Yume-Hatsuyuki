@@ -1,0 +1,327 @@
+/* Book */
+.book-page p {
+  max-width: 44em;
+  line-height: 1.95;
+  line-break: strict;
+}
+
+.book-page p+p {
+  margin-top: .6em;
+}
+
+.book {
+  max-width: 830px;
+  padding-block: 24px;
+}
+
+.book-header,
+.book-page {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--fine);
+}
+
+.book-header h1 {
+  font-size: 2.6rem;
+}
+
+.book-page {
+  max-width: 43em;
+  margin: auto;
+}
+
+.book-page h2 {
+  font-size: 1.4rem;
+  margin: 5px 0 13px;
+}
+
+.book-page h3 {
+  margin: 1rem 0 .5rem;
+}
+
+.book .colophon {
+  margin-top: 12px;
+}
+
+.book-page:target {
+  scroll-margin: 1rem;
+}
+
+.book-page hr {
+  margin: 1.25rem auto;
+  width: 25%;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width:700px) {
+  .book {
+    padding-block: 15px;
+  }
+}
+
+.book-paging {
+  margin-top: 1.2rem;
+  font-size: .84rem;
+}
+
+.book-header>a {
+  display: inline-block;
+  margin-bottom: .7rem;
+}
+
+@media screen {
+  .book .book-toc {
+    margin: 16px 0 2px;
+    padding: 4px;
+    border: 1.5px solid #755637;
+    background: linear-gradient(150deg,#f8eed9,#efe1c1);
+    box-shadow: 0 2px 5px #49301b15;
+  }
+
+  .book .book-toc-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    padding: 7px 11px;
+    margin: 0;
+    list-style: none;
+    cursor: pointer;
+    color: #6e4d2b;
+    border: 1px solid #bda078;
+    background: #e9d8b9;
+    font: 600 .95rem/1.5 var(--serif);
+  }
+
+  .book .book-toc-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .book .book-toc-heading,
+  .book .book-toc-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .book .book-toc-heading svg {
+    flex-shrink: 0;
+    color: #916c38;
+  }
+
+  .book .book-toc-count {
+    font: 500 .75rem/1.5 var(--sans);
+    font-variant-numeric: tabular-nums;
+    color: #806446;
+    white-space: nowrap;
+  }
+
+  .book .book-toc-meta {
+    white-space: nowrap;
+    font: 500 .75rem/1.5 var(--sans);
+    color: #72583b;
+  }
+
+  .book .book-toc-chevron {
+    flex-shrink: 0;
+  }
+
+  .book .book-toc[open] .book-toc-chevron {
+    transform: rotate(180deg);
+  }
+
+  .book .book-toc-summary:focus-visible,
+  .book .book-contents:focus-visible {
+    outline: 2px solid #7b5032;
+    outline-offset: -2px;
+  }
+
+  .book .book-contents {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 10px;
+    border: 1px solid #bda078;
+    border-top: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #a68c61 #efdfbf;
+  }
+
+  .book .book-contents-bounded {
+    max-height: min(16rem,40vh);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .book .book-toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .book .book-toc-list>li+li {
+    border-top: 1px solid #c6ab828c;
+  }
+
+  .book .book-contents .book-toc-row {
+    display: grid;
+    grid-template-columns: minmax(0,auto) minmax(12px,1fr) max-content;
+    align-items: baseline;
+    column-gap: 9px;
+    min-height: 2.5rem;
+    padding: 9px 7px;
+    background: none;
+    border: none;
+    text-decoration: none;
+    min-width: 0;
+    color: #583d29;
+    font: 600 .94rem/1.5 var(--serif);
+  }
+
+  .book .book-toc-row:hover {
+    background: #e7d4ad;
+    color: #783833;
+  }
+
+  .book .book-toc-row:focus-visible {
+    outline: 2px solid #895d35;
+    outline-offset: -2px;
+  }
+
+  .book .book-toc-title {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .book .book-toc-leader {
+    border-bottom: 1px dotted #a88a5b;
+    min-width: 12px;
+    transform: translateY(-.25em);
+  }
+
+  .book .book-toc-range {
+    min-width: 2em;
+    max-width: min(13rem,32vw);
+    font: 500 .82rem/1.5 var(--sans);
+    font-variant-numeric: tabular-nums;
+    color: #806446;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .book .book-paging {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  .book .book-paging a {
+    display: block;
+    padding: 6px 2px;
+  }
+
+  .book .book-next {
+    text-align: right;
+  }
+
+  .book .book-return {
+    text-align: center;
+    color: #745236;
+  }
+}
+
+@media screen and (max-width:700px) {
+  .book .book-toc {
+    margin-top: 12px;
+  }
+
+  .book .book-toc-summary {
+    padding: 7px 8px;
+  }
+
+  .book .book-contents {
+    padding-inline: 5px;
+  }
+
+  .book .book-contents-bounded {
+    max-height: min(15rem,40vh);
+  }
+
+  .book .book-contents .book-toc-row {
+    column-gap: 6px;
+    padding-inline: 5px;
+    font-size: .91rem;
+  }
+
+  .book .book-toc-range {
+    font-size: .79rem;
+  }
+
+  .book .book-paging {
+    gap: 5px;
+    font-size: .77rem;
+  }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .book .book-toc-chevron {
+    transition: transform .2s ease;
+  }
+
+  html:has(.book) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Rich Markdown is generated at build time; tables remain readable on mobile. */
+.book-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+.book-page .book-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: .75em;
+}
+
+.book-page .book-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book-page .book-table th,
+.book-page .book-table td {
+  padding: .32em .55em;
+  border: 1px solid var(--fine);
+  text-align: left;
+}
+
+.book-page ul,
+.book-page ol {
+  padding-inline-start: 1.5em;
+  margin-block: .5em;
+}
+
+.book-page .callout-box {
+  border-left: 3px solid #99714a;
+  padding: .45em .85em;
+  margin-block: .8em;
+  background: #9b774317;
+}
+
+.book-page .callout-box.green {
+  border-left-color: #55784c;
+  background: #55784c18;
+}
+
+.book-page .callout-label {
+  font-weight: 600;
+  margin-bottom: .25em;
+}
+
+@media print {
+  .book-page .book-table { overflow: visible; }
+  .book-page .book-table table { table-layout: fixed; overflow-wrap: anywhere; }
+}

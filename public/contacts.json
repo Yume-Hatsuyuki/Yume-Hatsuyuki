@@ -1,11 +1,9 @@
 [
   {
-    "_comment": "icon 字段填写说明（本对象仅作注释）",
+    "_comment": "委托联络配置",
     "_icon_usage": [
-      "填入完整 SVG 代码：\"<svg ...>...</svg>\"",
-      "填入图片 URL：\"https://example.com/icon.png\"（会渲染为 16x16 img）",
-      "留空或省略：显示通用链环图标",
-      "email 类型特殊：不需要 icon，需要 user + domain 字段替代 url"
+      "icon：完整内联 SVG（含 xmlns、viewBox），或 HTTP(S) 图片 URL（推荐 HTTPS）。",
+      "省略 icon 使用默认图标；email 使用 user、domain 字段。"
     ]
   },
   {
