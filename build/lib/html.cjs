@@ -135,9 +135,10 @@ function prose(value) {
 }
 
 function colour(value) {
-    return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
-        ? `<i class="swatch" style="--pigment:${value}" aria-hidden="true"></i>`
-        : '';
+    if (typeof value !== 'string' || !/^#[0-9a-f]{6}(\s*\n\s*#[0-9a-f]{6})*$/i.test(value)) return '';
+    const stops = value.match(/#[0-9a-f]{6}/gi);
+    const paint = stops.length > 1 ? `linear-gradient(${stops.join(',')})` : stops[0];
+    return `<i class="swatch" style="--pigment:${paint}" aria-hidden="true"></i>`;
 }
 
 function rows(fields) {
